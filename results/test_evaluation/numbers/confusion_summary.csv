@@ -1,0 +1,10 @@
+collection,model,true boxes,right artifact,wrong artifact,missed,extra boxes
+Egyptian artifacts,YOLO26s,273,259,3,11,8
+Egyptian artifacts,RetinaNet,273,267,0,6,54
+Egyptian artifacts,SSD300,273,258,7,8,30
+Turkish artifacts,YOLO26s,95,92,0,3,5
+Turkish artifacts,RetinaNet,95,94,0,1,24
+Turkish artifacts,SSD300,95,91,1,3,9
+Paintings,YOLO26s,37,36,0,1,1
+Paintings,RetinaNet,37,36,0,1,15
+Paintings,SSD300,37,37,0,0,6

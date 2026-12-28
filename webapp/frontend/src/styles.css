@@ -164,3 +164,33 @@ footer cite { font-style: normal; color: var(--text-2); }
 .collections p { margin: 0; color: var(--ash); font-size: 0.9rem; }
 .finding .collection { color: var(--ash); }
 .collections .collection-name { font-family: var(--display); font-stretch: 75%; font-weight: 400; }
+
+/* Photo tray: a strip of photos to test without uploading one (PhotoTray.jsx) */
+.tray { margin-top: 16px; padding: 16px 16px 12px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--veil); }
+.tray-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.tray-title { color: var(--starlight); font-weight: 500; }
+.tray-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tray-tab {
+  height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent;
+  color: var(--text-2); font: inherit; font-size: 0.9rem; cursor: pointer; transition: border-color 160ms var(--ease), background 160ms var(--ease);
+}
+.tray-tab:hover { border-color: var(--line-strong); color: var(--starlight); }
+.tray-tab.is-on { background: var(--starlight); border-color: var(--starlight); color: #000; }
+.tray-count { margin-left: 4px; opacity: 0.6; }
+.tray-note { color: var(--ash); font-size: 0.85rem; margin-left: auto; }
+.tray-empty { margin: 4px 0 8px; color: var(--ash); }
+.tray-strip {
+  display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 10px;
+  scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+}
+.tray-photo {
+  flex: none; width: 140px; height: 105px; padding: 0; overflow: hidden; cursor: pointer; scroll-snap-align: start;
+  border: 2px solid transparent; border-radius: var(--r-control); background: var(--step);
+  transition: border-color 160ms var(--ease), opacity 160ms var(--ease);
+}
+.tray-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tray-photo:hover:not(:disabled) { border-color: var(--line-strong); }
+.tray-photo.is-picked { border-color: var(--box, #f3b35c); }
+.tray-photo.is-loading { opacity: 0.5; cursor: progress; }
+.tray-photo:disabled { cursor: progress; opacity: 0.5; }
+.tray-photo:focus-visible, .tray-tab:focus-visible { outline: 2px solid var(--starlight); outline-offset: 2px; }

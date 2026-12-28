@@ -17,11 +17,15 @@ import yaml
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from picker import make_router
 from PIL import Image, ImageOps
 from ultralytics import YOLO
 
 ROOT = Path(os.environ.get('PROJECT_ROOT', Path(__file__).resolve().parents[2]))
 COLLECTIONS = ['Tdata', 'Pdata', 'Edata']
+# Folder per collection. Tdata and Pdata hold the re-annotated, retrained versions since 28 Dec 2026
+# (the old ones are in _archive_old_labels/).
+FOLDER = {'Tdata': 'Tdata', 'Pdata': 'Pdata', 'Edata': 'Edata'}
 IMG_SIZE = 640
 CONF = 0.25          # same minimum confidence as the Colab notebook
 VIDEO_FPS = 5        # video frames analysed per second
@@ -29,15 +33,16 @@ DEVICE = 0 if torch.cuda.is_available() else 'cpu'
 
 app = FastAPI(title='Artifact detection')
 _cache, _lock = {}, threading.Lock()
+app.include_router(make_router(ROOT, FOLDER))   # photo tray (picker.py)
 
 
 def class_names(c):
-    f = ROOT / c / 'data' / 'data.yaml'
+    f = ROOT / FOLDER[c] / 'data' / 'data.yaml'
     return list(yaml.safe_load(f.read_text(encoding='utf-8'))['names']) if f.exists() else []
 
 
 def weights(c):
-    return ROOT / c / 'runs' / 'yolo26s' / 'weights' / 'best.pt'
+    return ROOT / FOLDER[c] / 'runs' / 'yolo26s' / 'weights' / 'best.pt'
 
 
 def find(img):

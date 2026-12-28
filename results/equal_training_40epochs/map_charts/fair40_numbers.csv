@@ -1,0 +1,7 @@
+run,model,epochs run,test mAP50,test mAP50-95,boxes right,wrong artifact,missed,extra boxes,true boxes
+First run (own settings),YOLO26s,100,0.964,0.828,259,3,11,8,273
+First run (own settings),RetinaNet,15,0.931,0.777,267,0,6,54,273
+First run (own settings),SSD300,15,0.936,0.686,258,7,8,30,273
+"Equal training (40 epochs, flips only)",YOLO26s,40,0.944,0.783,257,2,14,9,273
+"Equal training (40 epochs, flips only)",RetinaNet,40,0.941,0.781,267,2,4,38,273
+"Equal training (40 epochs, flips only)",SSD300,40,0.941,0.715,259,5,9,21,273

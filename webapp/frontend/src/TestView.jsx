@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Boxes from './Boxes.jsx'
+import PhotoTray from './PhotoTray.jsx'
 import { DATASET_LABEL, prettyClass, postForm, streamLines } from './api.js'
 
 const VIDEO = /\.(mp4|mov|avi|mkv|webm)$/i
+const isVideoFile = (f) => f.type.startsWith('video') || VIDEO.test(f.name)
 
 export default function TestView({ ready }) {
   const [file, setFile] = useState(null)
@@ -12,7 +14,7 @@ export default function TestView({ ready }) {
   const [error, setError] = useState('')
   const [dragging, setDragging] = useState(false)
   const inputRef = useRef(null)
-  const isVideo = file && (file.type.startsWith('video') || VIDEO.test(file.name))
+  const isVideo = file && isVideoFile(file)
 
   useEffect(() => () => url && URL.revokeObjectURL(url), [url])
 
@@ -22,13 +24,14 @@ export default function TestView({ ready }) {
     setUrl(URL.createObjectURL(f))
   }
 
-  async function detect() {
-    if (!file || !ready) return
+  // f: the file to test (defaults to the chosen one), so a photo picked from the tray is tested at once
+  async function detect(f = file) {
+    if (!f || !ready) return
     setError(''); setResult(null)
     const form = new FormData()
-    form.append('file', file)
+    form.append('file', f)
     try {
-      if (!isVideo) {
+      if (!isVideoFile(f)) {
         setBusy('Detecting')
         setResult(await postForm('/api/detect', form))
       } else {
@@ -65,10 +68,12 @@ export default function TestView({ ready }) {
           {file ? 'Choose another file' : 'Choose a photo or video'}
         </button>
         <span className="hint">{file ? file.name : 'or drop it anywhere on this panel'}</span>
-        <button type="button" className="primary" disabled={!file || !ready || !!busy} onClick={detect}>
+        <button type="button" className="primary" disabled={!file || !ready || !!busy} onClick={() => detect()}>
           {busy || 'Detect artifacts'}
         </button>
       </div>
+
+      <PhotoTray disabled={!!busy} onPick={(f) => { choose(f); detect(f) }} />
 
       {error && <p className="notice is-error">{error}</p>}
 

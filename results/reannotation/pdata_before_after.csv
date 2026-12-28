@@ -1,0 +1,4 @@
+model,mAP50_before,mAP50_after,mAP50-95_before,mAP50-95_after,accuracy_before_%,accuracy_after_%
+YOLO26s,0.976,0.992,0.822,0.855,97.3,97.3
+RetinaNet,0.971,0.969,0.811,0.767,97.3,97.3
+SSD300,0.959,1.0,0.789,0.727,94.6,100.0

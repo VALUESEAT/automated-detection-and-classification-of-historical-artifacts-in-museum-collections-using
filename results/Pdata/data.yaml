@@ -1,6 +1,13 @@
-path: .
-train: train/images
-val: valid/images
-test: test/images
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
 nc: 5
-names: ['MonaLisa', 'StarryNight', 'NightWatch', 'LastSupper', 'BirthOfVenus']
+names: ['BirthOfVenus', 'LastSupper', 'MonaLisa', 'NightWatch', 'StarryNight']
+
+roboflow:
+  workspace: jassims-workspace-25rkg
+  project: pdata_new
+  version: 2
+  license: Platform Dataset License 1.0
+  url: https://universe.roboflow.com/jassims-workspace-25rkg/pdata_new/dataset/2

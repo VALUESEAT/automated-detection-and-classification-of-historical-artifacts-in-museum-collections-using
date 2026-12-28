@@ -8,3 +8,7 @@ opencv-python
 pillow
 pyyaml
 numpy
+torchmetrics
+pycocotools
+pandas
+matplotlib

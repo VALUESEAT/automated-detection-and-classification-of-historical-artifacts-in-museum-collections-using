@@ -1,0 +1,7 @@
+true \ predicted,DeesisMosaic,IshtarGatePanel,MedusaHead,ObeliskOfTheodosius,ZoeMosaic,missed
+DeesisMosaic,20,0,0,0,1,0
+IshtarGatePanel,0,14,0,0,0,1
+MedusaHead,0,0,29,0,0,1
+ObeliskOfTheodosius,0,0,0,18,0,1
+ZoeMosaic,0,0,0,0,10,0
+background,1,0,6,1,1,0

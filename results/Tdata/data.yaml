@@ -1,6 +1,13 @@
-path: .
-train: train/images
-val: valid/images
-test: test/images
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
 nc: 5
-names: ['IshtarGatePanel', 'DeesisMosaic', 'ZoeMosaic', 'ObeliskOfTheodosius', 'MedusaHead']
+names: ['DeesisMosaic', 'IshtarGatePanel', 'MedusaHead', 'ObeliskOfTheodosius', 'ZoeMosaic']
+
+roboflow:
+  workspace: jassims-workspace-25rkg
+  project: tdata_new
+  version: 3
+  license: Platform Dataset License 1.0
+  url: https://universe.roboflow.com/jassims-workspace-25rkg/tdata_new/dataset/3

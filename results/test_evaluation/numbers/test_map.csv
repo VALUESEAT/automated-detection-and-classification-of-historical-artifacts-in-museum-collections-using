@@ -1,0 +1,10 @@
+collection,model,test mAP50,test mAP50-95
+Egyptian artifacts,YOLO26s,0.965,0.832
+Egyptian artifacts,RetinaNet,0.936,0.783
+Egyptian artifacts,SSD300,0.936,0.686
+Turkish artifacts,YOLO26s,0.998,0.794
+Turkish artifacts,RetinaNet,0.995,0.726
+Turkish artifacts,SSD300,0.965,0.657
+Paintings,YOLO26s,0.992,0.846
+Paintings,RetinaNet,0.964,0.757
+Paintings,SSD300,1.0,0.727
